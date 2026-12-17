@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { StatusBar, StyleSheet, View, TouchableOpacity, Image, Text } from 'react-native';
+import { Alert, Platform, StatusBar, StyleSheet, View, TouchableOpacity, Image, Text } from 'react-native';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { FaceRecognitionSdkView, FaceSDKModule } from 'face-recognition-sdk';
 import SQLite from 'react-native-sqlite-storage';
 import PersonView from './PersonView';
 import Person from './Person';
+
+const DUPLICATE_THRESHOLD = 0.8;
 
 const MainPage = ({ navigation }) => {
 
@@ -95,6 +97,11 @@ const MainPage = ({ navigation }) => {
               });
             }
             setPersons(persons);
+            FaceSDKModule.loadFaceGallery(
+              persons.map((person) => ({ id: person.name, templates: person.templates }))
+            )
+              .then((info) => console.log('face gallery loaded:', info))
+              .catch((error) => console.log('Error loading face gallery:', error));
           },
           (error) => {
             console.log('Error loading persons:', error);
@@ -142,6 +149,7 @@ const MainPage = ({ navigation }) => {
           [person.name],
           (_, result) => {
             console.log('Person deleted successfully');
+            FaceSDKModule.removeFromFaceGallery(person.name);
             const updatedPersons = [...persons];
             updatedPersons.splice(index, 1);
             setPersons(updatedPersons);
@@ -158,7 +166,20 @@ const MainPage = ({ navigation }) => {
 
   const registerPerson = async (uri) => {
     var faceBoxes = await FaceSDKModule.extractFaces(uri);
-    faceBoxes.forEach((face) => {
+    for (const face of faceBoxes) {
+      // One face may only be registered under one ID: check it against every enrolled person first.
+      const duplicates = await FaceSDKModule.findDuplicateFaces(face.templates, {
+        threshold: DUPLICATE_THRESHOLD,
+      });
+      if (duplicates.length > 0) {
+        const best = duplicates[0];
+        Alert.alert(
+          'Duplicate face',
+          `This face is already registered as ${best.id} (similarity ${(best.score * 100).toFixed(1)}%).`
+        );
+        continue;
+      }
+
       const randomNumber = 10000 + Math.floor(Math.random() * 10000); // Generate a random number between 10000 and 19999
       const person = {
         name: 'Person' + randomNumber.toString(),
@@ -166,8 +187,9 @@ const MainPage = ({ navigation }) => {
         templates: face.templates,
       };
 
-      insertPerson(person)
-    });
+      insertPerson(person);
+      await FaceSDKModule.addToFaceGallery(person.name, person.templates);
+    }
   };
 
   const enrollPerson = async () => {
@@ -186,7 +208,9 @@ const MainPage = ({ navigation }) => {
       }
 
       console.log('Selected image:', response.assets[0]?.uri);
-      registerPerson(response.assets[0]?.uri);
+      registerPerson(response.assets[0]?.uri).catch((error) => {
+        Alert.alert('Enroll failed', String(error?.message ?? error));
+      });
     });
   };
   

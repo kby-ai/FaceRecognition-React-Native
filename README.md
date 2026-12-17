@@ -22,6 +22,8 @@
 
 This repository demonstrates both `face liveness detection` and `face recognition` technology for `React-Native` on `Android` and `iOS` platforms.
 
+On `Android`, it also supports a native **duplicate face check (1:N)**: when you register a new person, the SDK compares the new face with every registered face, so the same face can't be registered under a second ID (for example, two employee IDs). See [2.3 Duplicate Face Check](#23-duplicate-face-check-1n).
+
 > In this repository, we integrated `KBY-AI`'s `face liveness detection` and `face recognition` technology into the `React-Native` project for both `Android` and `iOS`.</br>
 ### ◾FaceSDK(Mobile) Details
 
@@ -206,4 +208,117 @@ The face recognition project relies on `KBY-AI`'s SDK, which requires a license 
         await FaceSDKModule.stopCamera();
     }
 ```
+
+#### 2.3 Duplicate Face Check (1:N)
+  > Android
+
+  Use this when one face may only belong to one record. For example, if a face is already registered under employee ID `E-001`, the same face must not be registered under `E-002`.
+
+  The SDK keeps the registered face templates in a native, in-memory **face gallery**. One `findDuplicateFaces` call compares a new face with **every template of every registered person** on a background thread and returns all IDs that match. You don't need to loop over persons in JavaScript or call `similarityCalculation` once per template.
+
+  The gallery is held in memory only. Your app stays the owner of the data (for example SQLite) and loads it into the SDK on the registration screen.
+
+##### API
+
+  | Method | Description | Resolves to |
+  |------------------|------------------|------------------|
+  | `loadFaceGallery(persons)` | Replaces the gallery. `persons` is `[{ id, templates }]`. `id` is a string or number, and `templates` is one Base64 template or an array of them. Entries with the same `id` are merged, so you can pass one row per template. | `{ persons, templates }` |
+  | `addToFaceGallery(id, templates)` | Adds templates (one Base64 string or an array) to one ID, creating the ID if needed. Call it after a registration is saved. | `{ persons, templates }` |
+  | `removeFromFaceGallery(id)` | Removes one ID, for example after a record is deleted. | `true` if the ID existed |
+  | `clearFaceGallery()` | Removes everything. | `{ persons: 0, templates: 0 }` |
+  | `getFaceGalleryInfo()` | Current gallery size. | `{ persons, templates }` |
+  | `findDuplicateFaces(template, options)` | Compares one face template with the whole gallery. | `[{ id, score, matchedTemplates, totalTemplates }]`, best match first. An empty array means no duplicate. |
+
+  `findDuplicateFaces` options:
+
+  | Option | Default | Description |
+  |------------------|------------------|------------------|
+  | `threshold` | `0.8` | A template with similarity `>= threshold` counts as the same face. |
+  | `excludeIds` | `[]` | IDs to skip. When you **update** the face of an existing record, pass that record's ID so its own old face isn't reported as a duplicate. |
+  | `maxResults` | `0` (all) | Limit the number of returned matches. |
+
+  In each match, `score` is the best similarity across that person's templates, and `matchedTemplates` is how many of that person's templates reached the threshold.
+
+  Templates are the Base64 `templates` strings returned by `extractFaces` and by the `onFaceDetected` camera event. Save them exactly as returned; line breaks inside the Base64 string are fine.
+
+  The gallery fails closed. If a template can't be decoded, or its size doesn't match the other templates (for example a corrupt database row, or a template created by an incompatible SDK version), the promise rejects with code `E_INVALID_TEMPLATE` and the gallery isn't changed. Don't continue registration without a successfully loaded gallery, otherwise duplicates can't be detected.
+
+  TypeScript types are exported from `face-recognition-sdk`: `FaceGalleryPerson`, `FaceGalleryInfo`, `FindDuplicateFacesOptions`, and `DuplicateFaceMatch`.
+
+##### Integration in a face registration screen
+
+  The whole flow can run in one screen: activate and initialize the SDK, load all registered faces from SQLite, then check each captured face.
+
+  **Step 1. Activate and initialize the SDK** once (for example when the screen opens):
+  ```js
+  import { FaceSDKModule } from 'face-recognition-sdk';
+
+  let sdkReady = null;
+  const ensureSDK = () => {
+    if (!sdkReady) {
+      sdkReady = (async () => {
+        await FaceSDKModule.setActivation(LICENSE_KEY);
+        await FaceSDKModule.initSDK();
+      })().catch((error) => {
+        sdkReady = null;
+        throw error;
+      });
+    }
+    return sdkReady;
+  };
+  ```
+
+  **Step 2. Load all registered faces** from your database into the gallery. Each registered person can have several templates, stored as one row per template:
+  ```js
+  const loadRegisteredFaces = async () => {
+    // e.g. SELECT staff_id, template FROM staffs_faces_templates WHERE semis_code = ?
+    const rows = await loadTemplateRowsFromSQLite();
+
+    const info = await FaceSDKModule.loadFaceGallery(
+      rows.map((row) => ({ id: row.staff_id, templates: row.template }))
+    );
+    console.log(`Registered faces loaded: ${info.persons} persons, ${info.templates} templates`);
+  };
+  ```
+  If this rejects, stop registration and show the error.
+
+  **Step 3. Check every captured face for duplicates** before you accept it. With the live camera, do this in the `onFaceDetected` handler:
+  ```js
+  const DUPLICATE_THRESHOLD = 0.8;
+
+  const checkDuplicate = async (face, currentEmployeeId) => {
+    const matches = await FaceSDKModule.findDuplicateFaces(face.templates, {
+      threshold: DUPLICATE_THRESHOLD,
+      // When re-registering an existing employee, skip that employee's own old face.
+      excludeIds: currentEmployeeId ? [currentEmployeeId] : [],
+    });
+
+    if (matches.length > 0) {
+      // matches[0] is the most similar registered person.
+      // e.g. pause capture and show "Already registered as <matches[0].id>".
+      return matches;
+    }
+
+    return []; // Not registered under any other ID: OK to keep this face.
+  };
+  ```
+  Only one comparison call is made per frame, regardless of how many persons and templates are registered. Process one frame at a time (skip new frames while a check is still running).
+
+  If you register from a photo instead of the live camera, use `extractFaces(uri)` and check each returned face the same way.
+
+  **Step 4. Keep the gallery up to date** after you save or delete a record:
+  ```js
+  // After the new employee's templates are saved to SQLite:
+  await FaceSDKModule.addToFaceGallery(employeeId, savedTemplates); // string or string[]
+
+  // When an employee's face is updated, replace the old templates:
+  await FaceSDKModule.removeFromFaceGallery(employeeId);
+  await FaceSDKModule.addToFaceGallery(employeeId, newTemplates);
+
+  // After an employee record is deleted:
+  await FaceSDKModule.removeFromFaceGallery(employeeId);
+  ```
+  Alternatively, call `loadFaceGallery` again each time the registration screen opens.
+
+  The example app uses this flow when you tap **Enroll**: a photo whose face is already enrolled is rejected with a "Duplicate face" message. See [example/src/MainPage.tsx](example/src/MainPage.tsx).
 
