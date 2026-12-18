@@ -22,13 +22,6 @@ const MainPage = ({ navigation }) => {
             "mWaKZhqYIXSz87+wfcHH5PhwL3CkN+0d9i5fNg==");
           console.log("set activation:", ret);
         } else {
-          var ret = await FaceSDKModule.setActivation("osTM1Du4CPuaDfAgyWBti2vOP6RPCqza0mtIDYLUTJalexklMhNTl7VThnVoqbdJ3/JrfwfKN71dM" + 
-            "C8l271OZGyOnAzzbw1gzszJBteA0hewNksceE4yXd/Zv/WTW34c+E7Wu0QLKsQgNGZ+1kV/vfOvw" + 
-            "fcn8ZNkfJycEu/f3tBpusxVWmSA8Hmj01AMpqwKdHCcLxlyAvnfWXAL2O4sHcbN5I3be+3AY6Q+J" + 
-            "lSCbbvPL0P931mWpZggiRvBbud4mkdeKd1OFuldIKRhzQdWZYv+6MmRhtKl1LPfGnfKUqEycdDbM" + 
-            "ypCr8wvvb33y6tqePW6700W2pcTr/c1l4Gw4g==");
-          console.log("set activation:", ret);
-
           var ret = await FaceSDKModule.setActivation("RI9A+FD39yFi+NpvgeGlnmekQsLptnzdVKxJfxAj6BSBNu7plMfm213Xhu4LUVKP/ovZvt981T+E" +
             "J3v4Vv6WxCy7x9nQneXM/Xzw00QUOagN4RpD2BzkuYc3IcZZ0kPYuGfDPtN2gDzG3La3tBSUuLOU" +
             "YlTdEgEpz18zERN3rMIguYkFpuvHMGzd3hpVFl3WELpy91xsiI/+IzfL68li1B0Jd+uegX5MGhx/" +
