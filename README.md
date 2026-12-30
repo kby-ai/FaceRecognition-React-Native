@@ -1,43 +1,44 @@
 <p align="center">
   <a href="https://play.google.com/store/apps/dev?id=7086930298279250852" target="_blank">
-    <img alt="" src="https://github-production-user-asset-6210df.s3.amazonaws.com/125717930/246971879-8ce757c3-90dc-438d-807f-3f3d29ddc064.png" width=500/>
+    <img alt="KBY-AI: face recognition, liveness detection, and ID verification SDKs" src="https://github-production-user-asset-6210df.s3.amazonaws.com/125717930/246971879-8ce757c3-90dc-438d-807f-3f3d29ddc064.png" width=500/>
   </a>  
 </p>
 
-### Our facial recognition algorithm is globally top-ranked by NIST in the FRVT 1:1 leaderboards. <span><img src="https://github.com/kby-ai/.github/assets/125717930/bcf351c5-8b7a-496e-a8f9-c236eb8ad59e" alt="badge" width="36" height="20"></span>  
-[Latest NIST FRVT evaluation report 2024-12-20](https://pages.nist.gov/frvt/html/frvt11.html)  
+# Face Recognition SDK for React Native with Liveness Detection
 
-![FRVT Sheet](https://github.com/user-attachments/assets/16b4cee2-3a91-453f-94e0-9e81262393d7)
+This repository demonstrates face recognition and face liveness detection in React Native on Android and iOS, using the KBY-AI Standard Face SDK. Use it to add face enrollment, face matching, and anti-spoofing to cross-platform mobile apps.
 
-#### 🆔 ID Document Liveness Detection - Linux - [Here](https://web.kby-ai.com)  <span><img src="https://github.com/kby-ai/.github/assets/125717930/bcf351c5-8b7a-496e-a8f9-c236eb8ad59e" alt="badge" width="36" height="20"></span>
-#### 🤗 Hugging Face - [Here](https://huggingface.co/kby-ai)
-#### 📚 Product & Resources - [Here](https://github.com/kby-ai/Product)
-#### 🛟 Help Center - [Here](https://docs.kby-ai.com)
-#### 💼 KYC Verification Demo - [Here](https://github.com/kby-ai/KYC-Verification-Demo-Android)
-#### 🙋‍♀️ Docker Hub - [Here](https://hub.docker.com/u/kbyai)
+## Resources
 
-# FaceRecognition-React-Native
+- **Online demo:** [web.kby-ai.com](https://web.kby-ai.com)
+- **Documentation:** [KBY-AI Help Center](https://docs.kby-ai.com)
+- **Docker Hub:** [KBY-AI Docker images](https://hub.docker.com/u/kbyai)
+- **Hugging Face:** [KBY-AI on Hugging Face](https://huggingface.co/kby-ai)
+- **All products:** [KBY-AI product catalog](https://github.com/kby-ai/Product)
+- **KYC demo:** [KYC Verification Demo for Android](https://github.com/kby-ai/KYC-Verification-Demo-Android)
 
-## Overview
+## NIST FRTE Evaluation
 
-This repository demonstrates both `face liveness detection` and `face recognition` technology for `React-Native` on `Android` and `iOS` platforms.
+KBY-AI's face recognition algorithm is ranked among the top performers in the NIST Face Recognition Technology Evaluation (FRTE) 1:1, formerly known as FRVT. See the [NIST FRTE 1:1 report](https://pages.nist.gov/frvt/html/frvt11.html).
 
-> In this repository, we integrated `KBY-AI`'s `face liveness detection` and `face recognition` technology into the `React-Native` project for both `Android` and `iOS`.</br>
-### ◾FaceSDK(Mobile) Details
+![KBY-AI results in the NIST FRTE 1:1 evaluation, 2024-12-20](https://github.com/user-attachments/assets/16b4cee2-3a91-453f-94e0-9e81262393d7)
 
-  | Basic      | 🔽 Standard | Premium |
+### Face SDK (Mobile) Features
+
+  | Basic      | Standard (this repository) | Premium |
   |------------------|------------------|------------------|
   | Face Detection        | <b>Face Detection</b>    | Face Detection |
   | Face Liveness Detection        | <b>Face Liveness Detection</b>    | Face Liveness Detection |
   | Pose Estimation        | <b>Pose Estimation</b>    | Pose Estimation |
   |         | <b>Face Recognition</b>    | Face Recognition |
-  |         |         | 68 points Face Landmark Detection |
+  |         |         | 68-Point Face Landmark Detection |
   |         |         | Face Quality Calculation |
   |         |         | Face Occlusion Detection |
   |         |         | Eye Closure Detection |
-  |         |         | Age, Gender Estimation |
+  |         |         | Age and Gender Estimation |
 
-### ◾FaceSDK(Mobile) Product List
+### Face SDK (Mobile) Repositories
+
   | No.      | Repository | SDK Details |
   |------------------|------------------|------------------|
   | 1        | [Face Liveness Detection - Android](https://github.com/kby-ai/FaceLivenessDetection-Android)    | Basic SDK |
@@ -45,66 +46,72 @@ This repository demonstrates both `face liveness detection` and `face recognitio
   | 3        | [Face Recognition + Face Liveness Detection - Android](https://github.com/kby-ai/FaceRecognition-Android)    | Standard SDK |
   | 4        | [Face Recognition + Face Liveness Detection - iOS](https://github.com/kby-ai/FaceRecognition-iOS)    | Standard SDK |
   | 5        | [Face Recognition + Face Liveness Detection - Flutter](https://github.com/kby-ai/FaceRecognition-Flutter)        | Standard SDK |
-  | 6        | [Face Recognition + Face Liveness Detection - Ionic-Cordova](https://github.com/kby-ai/FaceRecognition-Ionic-Cordova)        | Standard SDK |
-  | ➡️        | <b>[Face Recognition + Face Liveness Detection - React-Native](https://github.com/kby-ai/FaceRecognition-React-Native)</b>        | <b>Standard SDK</b> |
+  | 6        | [Face Recognition + Face Liveness Detection - Ionic Cordova](https://github.com/kby-ai/FaceRecognition-Ionic-Cordova)        | Standard SDK |
+  | ➡️        | <b>[Face Recognition + Face Liveness Detection - React Native](https://github.com/kby-ai/FaceRecognition-React-Native)</b>        | <b>Standard SDK</b> |
   | 8        | [Face Attribute - Android](https://github.com/kby-ai/FaceAttribute-Android)        | Premium SDK |
   | 9        | [Face Attribute - iOS](https://github.com/kby-ai/FaceAttribute-iOS)        | Premium SDK |
   | 10        | [Face Attribute - Flutter](https://github.com/kby-ai/FaceAttribute-Flutter)        | Premium SDK |
 
- > To get `Face SDK(server)`, please visit products [here](https://github.com/kby-ai/Product).<br/>
+> Looking for the server version? See the [KBY-AI product catalog](https://github.com/kby-ai/Product).
 
 ## Try with Demo App
 
 ### Google Play
 
 <a href="https://play.google.com/store/apps/details?id=com.kbyai.facerecognition" target="_blank">
-  <img alt="" src="https://user-images.githubusercontent.com/125717930/230804673-17c99e7d-6a21-4a64-8b9e-a465142da148.png" height=80/>
+  <img alt="Get it on Google Play" src="https://user-images.githubusercontent.com/125717930/230804673-17c99e7d-6a21-4a64-8b9e-a465142da148.png" height=80/>
 </a>
 
 ### App Store
 
 <a href="https://apps.apple.com/us/app/kby-ai-face-recognition/id6448648922" target="_blank">
-  <img alt="" src="https://user-images.githubusercontent.com/125717930/235276083-d20fe057-214d-497c-a431-4569bbeed2fe.png" height=80/>
+  <img alt="Download on the App Store" src="https://user-images.githubusercontent.com/125717930/235276083-d20fe057-214d-497c-a431-4569bbeed2fe.png" height=80/>
 </a>
 
 ## Performance Video
 
-You can visit our YouTube video [here](https://www.youtube.com/watch?v=HpDggnWsG1c) to see how well our demo app works.</br></br>
-[![Face Recognition Android](https://img.youtube.com/vi/HpDggnWsG1c/0.jpg)](https://www.youtube.com/watch?v=HpDggnWsG1c)
+Watch the [demo video on YouTube](https://www.youtube.com/watch?v=HpDggnWsG1c) to see it in action.
 
+[![React Native face recognition demo video](https://img.youtube.com/vi/HpDggnWsG1c/0.jpg)](https://www.youtube.com/watch?v=HpDggnWsG1c)
 
 ## Screenshots
 
 <p float="left">
-  <img src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/724fa0e5-7d32-45f4-9d63-c192e79c15a0" width=200/>
-  <img src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/ea7f4653-10dc-45d4-a00c-2ae65cfd678b" width=200/>
-  <img src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/f1b0a0cd-5e5d-4b03-9dae-a1d3839eb8ee" width=200/>
+  <img alt="React Native face recognition screenshot 1" src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/724fa0e5-7d32-45f4-9d63-c192e79c15a0" width=200/>
+  <img alt="React Native face recognition screenshot 2" src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/ea7f4653-10dc-45d4-a00c-2ae65cfd678b" width=200/>
+  <img alt="React Native face recognition screenshot 3" src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/f1b0a0cd-5e5d-4b03-9dae-a1d3839eb8ee" width=200/>
 </p>
 
 <p float="left">
-  
-  <img src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/cd8d4643-cbca-4fc5-b239-574383bbdc88" width=200/>
-  <img src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/763dd8fa-2463-4534-9497-370b4a9dfd62" width=200/>
-  <img src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/26f1c3aa-d90a-4935-af8a-bff6741bbefc" width=200/>
+
+  <img alt="React Native face recognition screenshot 4" src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/cd8d4643-cbca-4fc5-b239-574383bbdc88" width=200/>
+  <img alt="React Native face recognition screenshot 5" src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/763dd8fa-2463-4534-9497-370b4a9dfd62" width=200/>
+  <img alt="React Native face recognition screenshot 6" src="https://github.com/kby-ai/FaceRecognition-Flutter/assets/125717930/26f1c3aa-d90a-4935-af8a-bff6741bbefc" width=200/>
 </p>
 
 ## SDK License
 
-The face recognition project relies on `KBY-AI`'s SDK, which requires a license for each `application ID`.
+This SDK requires a license for each application ID.
 
-- The code below shows how to use the license: https://github.com/kby-ai/FaceRecognition-React-Native/blob/170b598257d015302ac87106d9022bbab8831248/example/src/MainPage.tsx#L17-L34
+This code shows how to activate the SDK with your license key:
 
-- To request a license, please contact us:</br>
-🧙`Email:` contact@kby-ai.com</br>
-🧙`Telegram:` [@kbyaisupport](https://t.me/kbyaisupport)</br>
-🧙`WhatsApp:` [+1 (334) 840-2323](https://wa.me/+13348402323)</br>
-🧙`Discord:` [KBY-AI Community](https://discord.gg/dRQgmnEDR)</br>
+https://github.com/kby-ai/FaceRecognition-React-Native/blob/170b598257d015302ac87106d9022bbab8831248/example/src/MainPage.tsx#L17-L34
 
-## How To Run
-### 1. Setting Up React-Native Development Environment
-  Make sure you have `React-Native` installed.</br> 
-  If you don't have `React-Native` installed, please follow the instructions provided in the official `React-Native` documentation [here](https://reactnative.dev/docs/environment-setup).</br>
+To request a license, contact the KBY-AI team:
+
+- **Email:** [contact@kby-ai.com](mailto:contact@kby-ai.com)
+- **Telegram:** [@kbyaisupport](https://t.me/kbyaisupport)
+- **WhatsApp:** [+1 (334) 840-2323](https://wa.me/+13348402323)
+- **Discord:** [KBY-AI Community](https://discord.gg/dRQgmnEDR)
+
+## How to Run
+
+### 1. Setting Up React Native Development Environment
+
+Make sure your React Native environment is ready. If it is not, follow the [official React Native setup guide](https://reactnative.dev/docs/environment-setup).
+
 ### 2. Running the Android App
+
   Run the following commands:
   ```bash
   yarn
@@ -112,14 +119,16 @@ The face recognition project relies on `KBY-AI`'s SDK, which requires a license 
   yarn
   yarn android
   ```
-  Or you can run build by `npm` instead of `yarn` as follows:
+  Alternatively, use npm instead of yarn:
   ```bash
   npm i
   cd example
   npm i
   npx react-native run-android
   ```
+
 ### 3. Running the iOS App
+
   Run the following commands:
   ```bash
   yarn
@@ -130,8 +139,8 @@ The face recognition project relies on `KBY-AI`'s SDK, which requires a license 
   cd ..
   yarn ios
   ```
-  Please open the `FaceRecognitionSdkExample.xcworkspace` in `Xcode` and run the app.
-  Or you can build project by `npm` instead of `yarn` as follows:
+Then open `FaceRecognitionSdkExample.xcworkspace` in Xcode and run the app.
+  Alternatively, use npm instead of yarn:
   ```bash
   npm i
   cd example
@@ -141,18 +150,25 @@ The face recognition project relies on `KBY-AI`'s SDK, which requires a license 
   cd ..
   npx react-native run-ios
   ```
+
 ## About SDK
+
 ### 1. Setup
-### 1.1 Setting Up Face SDK
+
+#### 1.1 Setting Up Face SDK
+
   > Android
 
-  -  Copy the SDK (folder: `libfacesdk`) to the folder `android` in your project path.</br>
-  -  Add the SDK to the project in `settings.gradle`
+  - Copy the SDK (`libfacesdk` folder) to the `android` folder of your project.
+  - Add the SDK to your project in `settings.gradle`.
   ```java
   include ':libfacesdk'
   ```
-### 2 API Usages
+
+### 2. API Usage
+
 #### 2.1 FaceSDKModule
+
   - Activate the `FaceSDKModule` by calling the `setActivation` method:
   ```kotlin
         var ret = await FaceSDKModule.setActivation("...");
@@ -162,7 +178,7 @@ The face recognition project relies on `KBY-AI`'s SDK, which requires a license 
   ```kotlin
       var ret = await FaceSDKModule.initSDK();
   ```
-  - Set parameters using the  `setParam` method:
+  - Set parameters using the `setParam` method:
   ```kotlin
     var ret = await FaceSDKModule.setParam(checkLivenessLevel);
   ```
@@ -177,9 +193,11 @@ The face recognition project relies on `KBY-AI`'s SDK, which requires a license 
         person.templates
     );
   ```
+
 #### 2.2 FaceRecognitionSdkView
-  - To build the native camera screen and process face detection, please refer to the [example/src/FaceRecognitionPage.tsx](https://github.com/kby-ai/FaceRecognition-React-Native/blob/main/example/src/FaceRecognitionPage.tsx) file in the repository. 
-  
+
+  - To build the native camera screen and process face detection, see [example/src/FaceRecognitionPage.tsx](https://github.com/kby-ai/FaceRecognition-React-Native/blob/main/example/src/FaceRecognitionPage.tsx).
+
 ```tsx
   <FaceRecognitionSdkView style={styles.box} livenessLevel={1} cameraLens={1} />
 ```
@@ -205,4 +223,3 @@ The face recognition project relies on `KBY-AI`'s SDK, which requires a license 
         await FaceSDKModule.stopCamera();
     }
 ```
-
